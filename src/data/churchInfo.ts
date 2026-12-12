@@ -128,7 +128,7 @@ export const churchInfo: ChurchInfo = {
   social: {
     googleMaps: {
       label: 'C.S.I St. John The Baptist Church, Coonoor',
-      url: 'https://share.google/GvWDiJyc5x8jX4Mss',
+      url: 'https://maps.app.goo.gl/KSiaPawiW4KMbY3i6',
     },
     facebook: {
       label: 'St. John the Baptist Church Coonoor',
