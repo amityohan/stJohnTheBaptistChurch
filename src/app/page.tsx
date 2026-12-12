@@ -60,7 +60,7 @@ export default function HomePage() {
               {churchInfo.name}
             </h1>
 
-            <p className="font-tamil mt-3 text-lg font-semibold text-[#D8B4FE] sm:text-2xl">
+            <p className="font-tamil mt-3 text-lg font-bold text-[#9333EA] sm:text-2xl">
               {churchInfo.tamilName}
             </p>
 
