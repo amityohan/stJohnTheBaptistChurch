@@ -1,10 +1,14 @@
+'use client';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { churchInfo, navigationLinks } from '../data/churchInfo';
+import { churchInfo, navigationLinks } from '@/data/churchInfo';
 
 export function Navbar() {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const drawerRef = useRef<HTMLDialogElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
@@ -97,87 +101,131 @@ export function Navbar() {
     };
   }, [closeDrawer]);
 
-  // Close mobile drawer when route changes
   useEffect(() => {
     const drawer = drawerRef.current;
     if (drawer?.open) {
       drawer.close();
-      setDrawerOpen(false);
     }
   }, [pathname]);
 
+  const isActivePath = (targetPath: string) =>
+    targetPath === '/'
+      ? pathname === '/'
+      : pathname === targetPath || pathname.startsWith(`${targetPath}/`);
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-ivory/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          {/* Brand & Reserved Logo Slot */}
-          <Link
-            to="/"
-            className="group flex min-h-11 items-center gap-3.5 focus-visible:outline-gold"
-          >
-            {churchInfo.logoPath ? (
-              <img
-                src={churchInfo.logoPath}
-                alt={`${churchInfo.name} official emblem`}
-                width={44}
-                height={44}
-                className="h-11 w-11 object-contain"
-              />
-            ) : (
-              /* Reserved slot for official church logo once provided — clean typographic monogram */
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 shrink-0 items-center justify-center border border-gold/70 bg-navy font-serif text-base font-semibold tracking-wider text-gold transition-colors group-hover:border-gold"
-              >
-                SJ
+      <header className="bg-white">
+        {/* Level 1: Upper Branding Header — Warm White / Ivory */}
+        <div className="border-b border-gold/45 bg-white">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-8 sm:py-2.5">
+            {/* Left: Primary Church Identity */}
+            <Link
+              href="/"
+              className="group flex min-w-0 items-center gap-2.5 focus-visible:outline-gold sm:gap-3"
+            >
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold/60 bg-white p-0.5 sm:h-12 sm:w-12">
+                <Image
+                  src={churchInfo.logoPath}
+                  alt={`${churchInfo.name} official logo`}
+                  width={48}
+                  height={48}
+                  priority
+                  className="h-full w-full object-contain"
+                />
               </span>
-            )}
-            <div className="min-w-0">
-              <span className="block font-serif text-lg leading-tight font-semibold text-navy sm:text-xl">
-                {churchInfo.name}
-              </span>
-              <span className="block text-[11px] font-medium tracking-[0.16em] text-muted uppercase">
-                {churchInfo.diocese} · Coonoor
+              <div className="min-w-0">
+                <span className="block font-serif text-base leading-tight font-semibold text-burgundy sm:text-xl lg:text-[1.4rem]">
+                  {churchInfo.name}
+                </span>
+                <span className="font-tamil block text-[11px] leading-tight text-charcoal/85 sm:text-xs">
+                  {churchInfo.tamilName}
+                </span>
+                <span className="block text-[10px] font-medium tracking-[0.1em] text-muted sm:text-[11px]">
+                  Coonoor, The Nilgiris
+                </span>
+              </div>
+            </Link>
+
+            {/* Right: Secondary Diocesan Identity */}
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <div className="hidden text-right md:block">
+                <p className="font-serif text-sm font-semibold leading-tight text-burgundy">
+                  Church of South India
+                </p>
+                <p className="text-[11px] font-medium tracking-wide text-charcoal/85">
+                  {churchInfo.diocese}
+                </p>
+                <p className="font-serif text-[11px] leading-tight italic text-muted">
+                  “That They All May Be One.”
+                </p>
+              </div>
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white p-0.5 sm:h-11 sm:w-11">
+                <Image
+                  src={churchInfo.dioceseLogoPath}
+                  alt="CSI Coimbatore Diocese official logo"
+                  width={44}
+                  height={44}
+                  priority
+                  className="h-full w-full object-contain"
+                />
               </span>
             </div>
-          </Link>
+          </div>
+        </div>
+      </header>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden lg:block">
-            <ul className="flex items-center gap-1 xl:gap-2">
-              {navigationLinks.map((item) => (
-                <li key={item.path}>
-                  <NavLink
-                    to={item.path}
-                    end={item.path === '/'}
-                    className={({ isActive }) =>
-                      `inline-flex min-h-11 items-center px-3 py-2 text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'border-b-2 border-gold text-navy'
-                          : 'text-charcoal/85 hover:text-navy'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
+      {/* Level 2: Sticky Burgundy Navigation Bar */}
+      <div className="sticky top-0 z-40 border-b border-burgundy-deep bg-burgundy text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8">
+          {/* Desktop Navigation Links */}
+          <nav aria-label="Main navigation" className="hidden w-full lg:block">
+            <ul className="flex items-center justify-center gap-1 xl:gap-2">
+              {navigationLinks.map((item) => {
+                const active = isActivePath(item.path);
+                return (
+                  <li key={item.path}>
+                    <Link
+                      href={item.path}
+                      aria-current={active ? 'page' : undefined}
+                      className={`inline-flex min-h-10 items-center px-4 py-2 text-sm font-medium tracking-wide transition-colors ${
+                        active
+                          ? 'border-b-2 border-gold text-white font-semibold'
+                          : 'border-b-2 border-transparent text-ivory/90 hover:border-gold/60 hover:text-white'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
-          {/* Mobile Drawer Trigger */}
-          <button
-            type="button"
-            onClick={openDrawer}
-            aria-label="Open navigation menu"
-            aria-expanded={drawerOpen}
-            aria-controls="mobile-navigation-drawer"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border bg-white text-navy transition-colors hover:border-gold hover:bg-beige-light lg:hidden"
-          >
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          </button>
+          {/* Mobile / Tablet Compact Burgundy Bar */}
+          <div className="flex w-full items-center justify-between py-2 lg:hidden">
+            <div className="min-w-0 pr-3">
+              <p className="truncate text-xs font-medium text-ivory/95">
+                Church of South India · {churchInfo.diocese}
+              </p>
+              <p className="truncate font-serif text-[11px] italic text-gold">
+                “That They All May Be One.”
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-navigation-drawer"
+              className="inline-flex min-h-10 items-center gap-2 border border-gold/50 bg-burgundy-deep/60 px-3.5 py-1.5 text-xs font-medium tracking-wider text-white uppercase transition-colors hover:border-gold hover:bg-burgundy-deep"
+            >
+              <Menu className="h-4 w-4" aria-hidden="true" />
+              Menu
+            </button>
+          </div>
         </div>
-      </header>
+      </div>
 
       {/* Native <dialog> Mobile Navigation Drawer */}
       <dialog
@@ -188,55 +236,84 @@ export function Navbar() {
       >
         <div ref={scrollerRef} className="Drawer-scroller">
           <nav ref={sheetRef} aria-label="Mobile navigation" className="Drawer-sheet">
-            <div className="flex items-center justify-between border-b border-border px-5 py-4">
-              <div>
-                <p className="font-serif text-lg font-semibold text-navy">{churchInfo.shortName}</p>
-                <p className="font-tamil text-xs text-muted">{churchInfo.tamilName}</p>
+            <div className="flex items-center justify-between gap-3 border-b border-border bg-white px-5 py-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold/60 bg-white p-0.5">
+                  <Image
+                    src={churchInfo.logoPath}
+                    alt={`${churchInfo.name} official logo`}
+                    width={40}
+                    height={40}
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+                <div>
+                  <p className="font-serif text-base font-semibold leading-tight text-burgundy">
+                    {churchInfo.shortName}
+                  </p>
+                  <p className="font-tamil text-[11px] text-muted">{churchInfo.tamilName}</p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close navigation menu"
                 autoFocus
-                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border bg-white text-navy hover:border-gold"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center border border-border bg-white text-burgundy hover:border-gold"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <ul className="divide-y divide-border/70 px-5 py-2">
-              {navigationLinks.map((item) => (
-                <li key={item.path}>
-                  <NavLink
-                    to={item.path}
-                    end={item.path === '/'}
-                    onClick={closeDrawer}
-                    className={({ isActive }) =>
-                      `flex min-h-12 items-center justify-between py-3 text-base font-medium transition-colors ${
-                        isActive ? 'text-navy font-semibold' : 'text-charcoal hover:text-navy'
-                      }`
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <span>{item.label}</span>
-                        {isActive && (
-                          <span
-                            aria-hidden="true"
-                            className="h-1.5 w-1.5 bg-gold"
-                          />
-                        )}
-                      </>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
+              {navigationLinks.map((item) => {
+                const active = isActivePath(item.path);
+                return (
+                  <li key={item.path}>
+                    <Link
+                      href={item.path}
+                      onClick={closeDrawer}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex min-h-12 items-center justify-between py-3 text-base font-medium transition-colors ${
+                        active ? 'font-semibold text-burgundy' : 'text-charcoal hover:text-burgundy'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {active && <span aria-hidden="true" className="h-1.5 w-1.5 bg-gold" />}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="border-t border-border bg-beige-light px-5 py-4 text-xs leading-relaxed text-muted">
-              <p className="font-medium text-navy">{churchInfo.denomination}</p>
-              <p>{churchInfo.diocese}</p>
-              <p className="mt-1">Mount Road, Kumaran Nagar, Coonoor – 643102</p>
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white p-0.5">
+                  <Image
+                    src={churchInfo.dioceseLogoPath}
+                    alt="CSI Coimbatore Diocese official logo"
+                    width={32}
+                    height={32}
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+                <div>
+                  <p className="font-medium text-burgundy">
+                    {churchInfo.denomination} · {churchInfo.diocese}
+                  </p>
+                  <p className="font-serif italic text-muted">“That They All May Be One.”</p>
+                </div>
+              </div>
+              <p className="mt-2.5">Mount Road, Kumaran Nagar, Coonoor – 643102</p>
+              <p className="mt-1">
+                Phone:{' '}
+                <a
+                  href={churchInfo.contact.phoneHref}
+                  className="font-medium text-burgundy underline"
+                >
+                  {churchInfo.contact.phone}
+                </a>
+              </p>
             </div>
           </nav>
         </div>

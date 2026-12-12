@@ -45,7 +45,7 @@ export function MediaPlaceholder({
       <div className="mb-3 flex h-12 w-12 items-center justify-center border border-gold/40 bg-ivory text-gold-dark">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
-      <p className="font-serif text-lg font-medium text-navy">{label}</p>
+      <p className="font-serif text-lg font-medium text-burgundy">{label}</p>
       <p className="mt-1 text-xs tracking-wide text-muted uppercase">{sublabel}</p>
     </div>
   );

@@ -1,83 +1,114 @@
 export interface CommitteeMemberRecord {
   id: string;
+  name: string;
+  designation: string;
   imagePath: string;
-  /** Original filename in commitieMemberImgs/ preserved for traceability */
-  originalFile: string;
-  /** Confirmed name — populate once verified by church administration */
-  name: string | null;
-  /** Confirmed designation — populate once verified by church administration */
-  designation: string | null;
+  imageAlt: string;
   displayOrder: number;
 }
 
 /**
- * Unidentified Pastorate Committee member portraits currently available.
- * IMPORTANT: Do not assign names or designations until formally confirmed by the church administration.
- * Only the 8 available photographs are listed; do not duplicate images to reach 11.
+ * Canonical records for the 11-member Pastorate Committee from latest_details.docx,
+ * preserved in the exact order supplied by the church administration.
+ * Secretary (Mr. M. Kristy Raj) and Treasurer (Mr. E. Edward Dayamon Jeyanandh)
+ * are shared with Office Bearers and Diocesan Council records without duplication.
  */
 export const committeeMembers: CommitteeMemberRecord[] = [
   {
-    id: 'committee-member-01',
-    imagePath: '/images/committee/committee-01.jpeg',
-    originalFile: 'commitieMemberImgs/image3.jpeg',
-    name: null,
-    designation: null,
+    id: 'm-kristy-raj',
+    name: 'Mr. M. Kristy Raj',
+    designation: 'Hon. Secretary',
+    imagePath: '/images/committee/m-kristy-raj.jpg',
+    imageAlt: 'Mr. M. Kristy Raj, Hon. Secretary, CSI St. John the Baptist Church, Coonoor',
     displayOrder: 1,
   },
   {
-    id: 'committee-member-02',
-    imagePath: '/images/committee/committee-02.jpeg',
-    originalFile: 'commitieMemberImgs/image4.jpeg',
-    name: null,
-    designation: null,
+    id: 'e-edward-dayamon-jeyanandh',
+    name: 'Mr. E. Edward Dayamon Jeyanandh',
+    designation: 'Hon. Treasurer',
+    imagePath: '/images/committee/e-edward-dayamon-jeyanandh.jpg',
+    imageAlt:
+      'Mr. E. Edward Dayamon Jeyanandh, Hon. Treasurer, CSI St. John the Baptist Church, Coonoor',
     displayOrder: 2,
   },
   {
-    id: 'committee-member-03',
-    imagePath: '/images/committee/committee-03.jpeg',
-    originalFile: 'commitieMemberImgs/image5.jpeg',
-    name: null,
-    designation: null,
+    id: 'g-stella-mary',
+    name: 'Mrs. G. Stella Mary',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/g-stella-mary.jpg',
+    imageAlt: 'Mrs. G. Stella Mary, Pastorate Committee Member',
     displayOrder: 3,
   },
   {
-    id: 'committee-member-04',
-    imagePath: '/images/committee/committee-04.jpeg',
-    originalFile: 'commitieMemberImgs/image6.jpeg',
-    name: null,
-    designation: null,
+    id: 'a-pushpa-latha',
+    name: 'Mrs. A. Pushpa Latha',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/a-pushpa-latha.jpg',
+    imageAlt: 'Mrs. A. Pushpa Latha, Pastorate Committee Member',
     displayOrder: 4,
   },
   {
-    id: 'committee-member-05',
-    imagePath: '/images/committee/committee-05.jpeg',
-    originalFile: 'commitieMemberImgs/image7.jpeg',
-    name: null,
-    designation: null,
+    id: 'g-gipson-prem-kumar',
+    name: 'Mr. G. Gipson Prem Kumar',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/g-gipson-prem-kumar.jpg',
+    imageAlt: 'Mr. G. Gipson Prem Kumar, Pastorate Committee Member',
     displayOrder: 5,
   },
   {
-    id: 'committee-member-06',
-    imagePath: '/images/committee/committee-06.jpeg',
-    originalFile: 'commitieMemberImgs/image8.jpeg',
-    name: null,
-    designation: null,
+    id: 'r-arulanandham',
+    name: 'Mr. R. Arulanandham',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/r-arulanandham.jpg',
+    imageAlt: 'Mr. R. Arulanandham, Pastorate Committee Member',
     displayOrder: 6,
   },
   {
-    id: 'committee-member-07',
-    imagePath: '/images/committee/committee-07.jpeg',
-    originalFile: 'commitieMemberImgs/image9.jpeg',
-    name: null,
-    designation: null,
+    id: 'c-gipson',
+    name: 'Mr. C. Gipson',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/c-gipson.jpg',
+    imageAlt: 'Mr. C. Gipson, Pastorate Committee Member',
     displayOrder: 7,
   },
   {
-    id: 'committee-member-08',
-    imagePath: '/images/committee/committee-08.jpeg',
-    originalFile: 'commitieMemberImgs/image10.jpeg',
-    name: null,
-    designation: null,
+    id: 'g-jackson-denish',
+    name: 'Mr. G. Jackson Denish',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/g-jackson-denish.jpg',
+    imageAlt: 'Mr. G. Jackson Denish, Pastorate Committee Member',
     displayOrder: 8,
   },
+  {
+    id: 'n-y-sunderraj',
+    name: 'Mr. N. Y. Sunderraj',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/n-y-sunderraj.jpg',
+    imageAlt: 'Mr. N. Y. Sunderraj, Pastorate Committee Member',
+    displayOrder: 9,
+  },
+  {
+    id: 'r-kavindra',
+    name: 'Mr. R. Kavindra',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/r-kavindra.jpg',
+    imageAlt: 'Mr. R. Kavindra, Pastorate Committee Member',
+    displayOrder: 10,
+  },
+  {
+    id: 's-t-mathew',
+    name: 'Mr. S. T. Mathew',
+    designation: 'Pastorate Committee Member',
+    imagePath: '/images/committee/s-t-mathew.jpg',
+    imageAlt: 'Mr. S. T. Mathew, Pastorate Committee Member',
+    displayOrder: 11,
+  },
 ];
+
+export function getCommitteeMemberById(id: string): CommitteeMemberRecord {
+  const found = committeeMembers.find((member) => member.id === id);
+  if (!found) {
+    throw new Error(`Committee member record not found: ${id}`);
+  }
+  return found;
+}

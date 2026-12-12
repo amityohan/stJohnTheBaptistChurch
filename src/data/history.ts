@@ -69,9 +69,9 @@ export const timelineMilestones: TimelineMilestone[] = [
   },
   {
     year: '1893',
-    title: 'Laying of the Foundation Stone',
+    title: 'Official Establishment & Laying of the Foundation Stone',
     description:
-      "Bishop Gell of Madras laid the foundation stone for the new church on 24 June 1893, St. John the Baptist's Day.",
+      "Officially established in 1893; Bishop Gell of Madras laid the foundation stone for the new church on 24 June 1893, St. John the Baptist's Day.",
     highlight: true,
   },
   {

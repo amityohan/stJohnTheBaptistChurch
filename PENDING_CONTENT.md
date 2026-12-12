@@ -1,92 +1,52 @@
 # Pending Content, Assets & Administrative Confirmations
 
-This document tracks all official content, photographs, branding assets, and administrative confirmations still awaited from **CSI St. John the Baptist Church, Coonoor**, along with exact integration locations in the codebase.
+This document tracks all completed integrations as well as remaining items awaiting confirmation or delivery from **CSI St. John the Baptist Church, Coonoor**.
+
+For the complete source-to-destination mapping of all integrated photographs and logos, see `ASSET_MAPPING.md`.
 
 ---
 
-## 1. Branding & Identity
+## 1. Completed Integrations (Received & Live)
+
+- [x] **Official Church Logo** (`public/images/branding/church-logo.jpeg`, plus generated `src/app/icon.png` and `src/app/apple-icon.png`)
+- [x] **Official CSI Coimbatore Diocese Logo** (`public/images/branding/diocese-logo.jpeg`)
+- [x] **Official Year of Establishment**: `1893` (distinguished from 1882 Tamil congregation formation and 1894 consecration)
+- [x] **Official Church Phone Number**: `0423-2961323` (`+91 423 2961323`)
+- [x] **Official Church Office Working Hours**: Morning `10:00 AM – 1:00 PM` & Afternoon `2:00 PM – 5:00 PM`
+- [x] **Presbyter's Welcome Message** (Rev. John Moses Samuel — verbatim message integrated on Homepage)
+- [x] **Church Exterior Photographs (3)** — including primary Homepage Hero background (`church-exterior-hero.jpg`)
+- [x] **Church Interior & Altar Photographs (4)** — integrated on Worship, About Us, and Gallery
+- [x] **Historical Church Photograph (1)** — integrated in "Our Church Through the Years" on About Us and Gallery
+- [x] **Diocesan Leadership** — Bishop (`Prince Calvin`, `bishop.webp`) and Diocesan Chairman (`Rev. John Moses Samuel`, `diocesan-chairman.jpeg`)
+- [x] **Updated Office Bearers** — Hon. Secretary (`Mr. M. Kristy Raj`) and Hon. Treasurer (`Mr. E. Edward Dayamon Jeyanandh`) with confirmed portraits
+- [x] **All 11 Labelled Pastorate Committee Members** with official portraits
+- [x] **All 3 Diocesan Council Members** (`Mr. B. Gnanadhas`, `Mrs. G. Stella Mary`, `Mr. E. Edward Dayamon Jeyanandh`)
+- [x] **Choir & Music Ministry Group Photograph**, **Women's Fellowship Photographs (2)**, and **Outreach & Social Activities** (approved reuse of Sunday School photograph)
+
+---
+
+## 2. Still Pending — Administrative Confirmations & Contact Details
 
 | Item | Status | Integration Location |
 | --- | --- | --- |
-| **Official Church Logo** | Pending | Save file to `public/images/branding/` and set `churchInfo.logoPath` in `src/data/churchInfo.ts`. Currently renders a clean typographic monogram (`SJ`) alongside the church name. |
-| **Official Colour Palette / Brand Guidelines** | Provisional | Centrally defined in `src/index.css` under `@theme` (`--color-ivory`, `--color-navy`, `--color-gold`, `--color-beige`, `--color-charcoal`). |
-| **Official Year of Establishment** | Awaiting Confirmation | Set `churchInfo.establishedYear` in `src/data/churchInfo.ts`. The About Us page will automatically display it in the Parish Identity card once confirmed. Historical milestones (1882 formation, 1894 consecration) are preserved in `src/data/history.ts`. |
-| **Confirmed Production Domain** | Pending | Add canonical URLs, `og:url`, and `public/sitemap.xml` once the official domain is confirmed. |
+| **Official Church Email Address** | Pending | Set `churchInfo.contact.email` in `src/data/churchInfo.ts`. Currently hidden until confirmed. |
+| **Official Church Office Working Days** | Pending | Working hours are confirmed (Morning 10:00 AM – 1:00 PM; Afternoon 2:00 PM – 5:00 PM), but specific days of the week are not yet specified. Add to `src/data/churchInfo.ts` once confirmed. |
+| **Treasurer's Surname Spelling Confirmation** | Discrepancy | Spelled **"Jeyanandh"** in the Pastorate Committee list and **"Jeyanand"** in the Diocesan Council list of `latest_details.docx`. Provisionally using **"Jeyanandh"** consistently across `src/data/committee.ts` and `src/data/leadership.ts` until confirmed. |
+| **Holy Communion Schedule Confirmation** | Awaiting Confirmation | Currently listed as 1st, 3rd, and 5th Sundays at 7:00 AM and 9:30 AM in `src/data/worship.ts`. |
+| **Youth & Sunday School Christmas Celebration Date** | Date TBA (December 2026) | Set `date` (`YYYY-MM-DD`) and `time` on `youth-sunday-school-christmas-2026` in `src/data/events.ts`. |
+| **Confirmed Production Domain** | Pending | Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ENABLE_INDEXING=true` in production environment variables (see `.env.example` and `SEO_CHECKLIST.md`). |
+| **Verified Geographic Coordinates** | Pending | Add `geo` (`GeoCoordinates`) to `getChurchJsonLd()` in `src/lib/structuredData.ts` once verified. |
 
 ---
 
-## 2. Contact Details & Office Information
+## 3. Still Pending — Photographs & Ministry Details
 
 | Item | Status | Integration Location |
 | --- | --- | --- |
-| **Official Church Phone / Mobile Number** | Pending | Set `churchInfo.contact.phone` in `src/data/churchInfo.ts`. Automatically appears in the Contact Us page and Footer when populated. |
-| **Official Church Email Address** | Pending | Set `churchInfo.contact.email` in `src/data/churchInfo.ts`. Automatically appears in the Contact Us page and Footer when populated. |
-| **Church Office Working Hours** | Pending | Set `churchInfo.contact.officeHours` in `src/data/churchInfo.ts`. Automatically appears in the Contact Us page and Footer when populated. |
-
----
-
-## 3. Worship & Event Confirmations
-
-| Item | Status | Integration Location |
-| --- | --- | --- |
-| **Holy Communion Schedule Confirmation** | Awaiting Final Confirmation | Currently listed as First, Third, and Fifth Sundays at 7:00 AM and 9:30 AM per the provided document. Centrally configurable in `src/data/worship.ts` (`regularServices` and `worshipConfig`). |
-| **Youth & Sunday School Christmas Celebration Date** | Date TBA (December 2026) | Set `date` (ISO format `YYYY-MM-DD`) and `time` on `youth-sunday-school-christmas-2026` in `src/data/events.ts`. Currently displayed as *"Date to be announced (December 2026)"*. |
-| **Ministry Meeting Schedules** | Pending (except Sunday School) | Add `meetingSchedule` in `src/data/ministries.ts` for Youth Fellowship, Women's Fellowship, Choir & Music Ministry, Outreach & Social Activities, and Prayer & Intercessions. |
-| **Additional Ministry Coordinators** | Pending | Add `coordinator` in `src/data/ministries.ts` and `src/data/leadership.ts` for Outreach & Social Activities and Prayer & Intercessions if applicable. |
-
----
-
-## 4. Leadership Content & Portraits
-
-| Item | Status | Integration Location |
-| --- | --- | --- |
-| **Presbyter's Personal Welcome Message** | Pending | Set `presbyter.welcomeMessage` in `src/data/leadership.ts`. The Homepage Presbyter's Welcome section reserves a dedicated blockquote area for this message. |
-| **Church Secretary Photograph (Mr. Christy Raj)** | Pending | Save portrait to `public/images/leadership/` and set `imagePath` on `church-secretary` in `src/data/leadership.ts`. |
-| **Church Treasurer Photograph (Mr. Edward Jeya Anandh)** | Pending | Save portrait to `public/images/leadership/` and set `imagePath` on `church-treasurer` in `src/data/leadership.ts`. |
-| **Pastorate Committee Names & Designations (11 members)** | Pending | Populate `name` and `designation` for each entry in `src/data/committee.ts`. Currently 8 unidentified photographs are displayed with the temporary caption *"Committee Member"*. |
-| **Remaining 3 Pastorate Committee Portraits** | Pending | Save portraits to `public/images/committee/` and append entries to `committeeMembers` in `src/data/committee.ts`. |
-
----
-
-## 5. Missing Photographs
-
-| Category | Target Directory | Integration Location |
-| --- | --- | --- |
-| **Church Exterior (High-Resolution Hero & Sanctuary)** | `public/images/church/` | Set `churchInfo.heroImagePath` in `src/data/churchInfo.ts`, replace sanctuary placeholder on `HomePage.tsx`, and add entries to `src/data/gallery.ts` (`church-exterior`). |
-| **Church Interior & Altar (Italian Stained Glass)** | `public/images/church/` | Add to `AboutPage.tsx` and `src/data/gallery.ts` (`church-interior`). |
-| **Centenary Hall** | `public/images/church/` | Replace Centenary Hall placeholder on `AboutPage.tsx` and add to `src/data/gallery.ts`. |
-| **Historical / Archival Photographs** | `public/images/history/` | Replace archival placeholder on `AboutPage.tsx` and add to `src/data/gallery.ts` (`church-history`). |
-| **Women's Fellowship Photographs** | `public/images/ministries/` | Add to `womens-fellowship.photos` in `src/data/ministries.ts` and `src/data/gallery.ts` (`womens-fellowship`). |
-| **Choir & Music Ministry Photographs** | `public/images/ministries/` | Add to `choir-music.photos` in `src/data/ministries.ts` and `src/data/gallery.ts` (`choir`). |
-| **Outreach & Social Activities Photographs** | `public/images/ministries/` | Add to `outreach-social.photos` in `src/data/ministries.ts` and `src/data/gallery.ts` (`outreach`). |
-| **Prayer & Intercessions Photographs** | `public/images/ministries/` | Add to `prayer-intercessions.photos` in `src/data/ministries.ts`. |
-| **Celebrations & Events Photographs / Posters** | `public/images/events/` | Add `imagePath` to events in `src/data/events.ts` and add to `src/data/gallery.ts` (`celebrations`). |
-
----
-
-## 6. Current Asset Source Mapping
-
-All original files in the repository have been preserved untouched. Below is the mapping to website public assets:
-
-### Extracted from Official Word Document (`CSI ST JOHN THE^G BAPTIST CHURCH WEBSITE DETAILS.docx`)
-
-| Source Media | Website Asset Path | Usage |
-| --- | --- | --- |
-| `word/media/image1.jpg` | `public/images/ministries/sunday-school-01.jpg` | Sunday School & Gallery |
-| `word/media/image2.jpg` | `public/images/ministries/sunday-school-02.jpg` | Sunday School & Gallery |
-| `word/media/image3.jpg` | `public/images/ministries/youth-fellowship-01.jpg` | Youth Fellowship & Gallery |
-| `word/media/image4.jpg` | `public/images/ministries/youth-fellowship-02.jpg` | Youth Fellowship & Gallery |
-| `word/media/image5.jpg` | `public/images/leadership/rev-john-moses-samuel.jpg` | Presbyter-in-Charge (Rev. John Moses Samuel) |
-
-### Copied from `commitieMemberImgs/` (Unidentified Pastorate Committee Portraits)
-
-| Original File | Website Asset Path | Record ID in `src/data/committee.ts` |
-| --- | --- | --- |
-| `commitieMemberImgs/image3.jpeg` | `public/images/committee/committee-01.jpeg` | `committee-member-01` |
-| `commitieMemberImgs/image4.jpeg` | `public/images/committee/committee-02.jpeg` | `committee-member-02` |
-| `commitieMemberImgs/image5.jpeg` | `public/images/committee/committee-03.jpeg` | `committee-member-03` |
-| `commitieMemberImgs/image6.jpeg` | `public/images/committee/committee-04.jpeg` | `committee-member-04` |
-| `commitieMemberImgs/image7.jpeg` | `public/images/committee/committee-05.jpeg` | `committee-member-05` |
-| `commitieMemberImgs/image8.jpeg` | `public/images/committee/committee-06.jpeg` | `committee-member-06` |
-| `commitieMemberImgs/image9.jpeg` | `public/images/committee/committee-07.jpeg` | `committee-member-07` |
-| `commitieMemberImgs/image10.jpeg` | `public/images/committee/committee-08.jpeg` | `committee-member-08` |
+| **Men's Fellowship Content** | Heading Only | Heading appears in `latest_details.docx` without description, photograph, coordinator, or schedule. Structured placeholder record (`published: false`) exists in `src/data/ministries.ts`; set `published: true` once details are provided. |
+| **Outreach & Social Activities Photographs** | Pending | Save to `public/images/ministries/` and add to `outreach-social.photos` in `src/data/ministries.ts` and `src/data/gallery.ts`. |
+| **Prayer & Intercession Ministry Photographs** | Pending | Heading appears in `latest_details.docx` without a clearly associated photo. Save to `public/images/ministries/` and add to `prayer-intercessions.photos` in `src/data/ministries.ts`. |
+| **Historical Photograph Date** | Pending | If the church administration confirms the year/decade of `historical-church.jpg`, update its caption in `src/data/churchInfo.ts` and `src/app/about/page.tsx`. |
+| **Centenary Parish Hall Photograph** | Pending | Save to `public/images/church/` and replace the Centenary Hall placeholder in `src/app/about/page.tsx`. |
+| **Church Events Photographs / Posters** | Pending | Save to `public/images/events/` and add to `src/data/events.ts` and `src/data/gallery.ts` (`celebrations`). |
+| **Ministry Meeting Schedules (except Sunday School)** | Pending | Populate `meetingSchedule` in `src/data/ministries.ts` once confirmed. |

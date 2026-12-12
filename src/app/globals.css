@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Core Heritage Palette — Burgundy & Muted Gold */
+  --color-burgundy: #800020;
+  --color-burgundy-deep: #500D1B;
+  --color-burgundy-light: #A33A50;
+  --color-gold: #B89B5E;
+  --color-gold-dark: #8C7036;
+  --color-ivory: #FAF7F0;
+  --color-beige: #EDE6DA;
+  --color-beige-light: #F5F0E6;
+  --color-charcoal: #292524;
+  --color-muted: #6B6460;
+  --color-border: #E5DED4;
+
+  /* Typography — powered by next/font/google CSS variables on <html> */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-tamil: var(--font-noto-tamil), var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: var(--color-ivory);
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-burgundy);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle architectural stone/linen texture for neutral heritage placeholders */
+.heritage-surface {
+  background-color: var(--color-beige-light);
+  background-image:
+    linear-gradient(to right, rgba(128, 0, 32, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 0, 32, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Dignified inner-page header surface in deep heritage burgundy */
+.heritage-page-hero {
+  background-color: var(--color-burgundy-deep);
+}
+
+/* ==========================================================================
+   Native <dialog> Modal Scroll Containment (modern-web-guidance: dialog)
+   ========================================================================== */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Gallery Lightbox Dialog */
+.Lightbox {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+}
+
+.Lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.Lightbox::backdrop {
+  background: rgba(24, 14, 16, 0.92);
+}
+
+/* ==========================================================================
+   Native <dialog> Mobile Navigation Drawer (modern-web-guidance: navigation-drawer)
+   ========================================================================== */
+.Drawer {
+  --drawer-width: min(21rem, 84dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.Drawer::backdrop {
+  background: #24080e;
+  opacity: calc(var(--drawer-backdrop) * 0.58);
+}
+
+.Drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.Drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .Drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.Drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.Drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  border-right: 1px solid var(--color-border);
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .Drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .Drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}

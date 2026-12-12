@@ -12,6 +12,8 @@ export interface MinistryActivity {
 export interface Ministry {
   id: string;
   name: string;
+  /** Only ministries with confirmed descriptions are published on the public page */
+  published: boolean;
   shortDescription: string;
   introduction: string;
   activities: MinistryActivity[];
@@ -21,10 +23,11 @@ export interface Ministry {
   photos: MinistryPhoto[];
 }
 
-export const ministries: Ministry[] = [
+export const allMinistries: Ministry[] = [
   {
     id: 'sunday-school',
     name: 'Sunday School',
+    published: true,
     shortDescription:
       'Nurturing the faith, values, and spiritual growth of children and teenagers through Bible lessons, singing, and VBS.',
     introduction:
@@ -51,12 +54,12 @@ export const ministries: Ministry[] = [
     meetingSchedule: 'Every Sunday, 9:30 AM – 11:00 AM',
     photos: [
       {
-        src: '/images/ministries/sunday-school-01.jpg',
+        src: '/images/ministries/sunday-school/sunday-school-01.jpg',
         alt: 'Sunday School children and teachers gathered at CSI St. John the Baptist Church, Coonoor',
         caption: 'Sunday School Fellowship',
       },
       {
-        src: '/images/ministries/sunday-school-02.jpg',
+        src: '/images/ministries/sunday-school/sunday-school-02.jpg',
         alt: 'Sunday School students participating in a church ministry gathering',
         caption: 'Sunday School Activities',
       },
@@ -65,6 +68,7 @@ export const ministries: Ministry[] = [
   {
     id: 'youth-fellowship',
     name: 'Youth Fellowship',
+    published: true,
     shortDescription:
       'Bringing young adults together for worship, Bible study, music, Christmas campfires, and regional Nilgiri conventions.',
     introduction:
@@ -91,12 +95,12 @@ export const ministries: Ministry[] = [
     meetingSchedule: null,
     photos: [
       {
-        src: '/images/ministries/youth-fellowship-01.jpg',
+        src: '/images/ministries/youth-fellowship/youth-fellowship-01.jpg',
         alt: 'Youth Fellowship members of CSI St. John the Baptist Church, Coonoor',
         caption: 'Youth Fellowship Gathering',
       },
       {
-        src: '/images/ministries/youth-fellowship-02.jpg',
+        src: '/images/ministries/youth-fellowship/youth-fellowship-02.jpg',
         alt: 'Youth Fellowship participating in worship and parish activities',
         caption: 'Youth Fellowship Ministry',
       },
@@ -105,6 +109,7 @@ export const ministries: Ministry[] = [
   {
     id: 'womens-fellowship',
     name: "Women's Fellowship",
+    published: true,
     shortDescription:
       'Uniting women of all ages in prayer, Scripture reading, home visits, charity drives, and diocesan conferences.',
     introduction:
@@ -129,11 +134,23 @@ export const ministries: Ministry[] = [
     coordinator: 'Mrs. Rachel Sam',
     coordinatorRole: "Women's Fellowship Coordinator",
     meetingSchedule: null,
-    photos: [],
+    photos: [
+      {
+        src: '/images/ministries/womens-fellowship/womens-fellowship-01.jpg',
+        alt: "Women's Fellowship members gathered at CSI St. John the Baptist Church, Coonoor",
+        caption: "Women's Fellowship Gathering",
+      },
+      {
+        src: '/images/ministries/womens-fellowship/womens-fellowship-02.jpg',
+        alt: "Women's Fellowship members participating in parish fellowship at CSI St. John the Baptist Church, Coonoor",
+        caption: "Women's Fellowship Ministry",
+      },
+    ],
   },
   {
     id: 'choir-music',
     name: 'Choir & Music Ministry',
+    published: true,
     shortDescription:
       'Leading congregational worship through traditional CSI hymns, Tamil Christian lyrics, and seasonal choral cantatas.',
     introduction:
@@ -158,11 +175,18 @@ export const ministries: Ministry[] = [
     coordinator: 'Mr. Wilfred & Mr. Prem Kelly',
     coordinatorRole: 'Choir & Music Ministry Coordinators',
     meetingSchedule: null,
-    photos: [],
+    photos: [
+      {
+        src: '/images/ministries/choir/choir-group.jpg',
+        alt: 'Choir & Music Ministry members of CSI St. John the Baptist Church, Coonoor',
+        caption: 'CSI St. John the Baptist Church Choir',
+      },
+    ],
   },
   {
     id: 'outreach-social',
     name: 'Outreach & Social Activities',
+    published: true,
     shortDescription:
       'Serving vulnerable neighbours through elder care, charity drives, and educational and family welfare across Coonoor.',
     introduction:
@@ -187,11 +211,17 @@ export const ministries: Ministry[] = [
     coordinator: null,
     coordinatorRole: 'Outreach Coordinator',
     meetingSchedule: null,
-    photos: [],
+    photos: [
+      {
+        src: '/images/ministries/sunday-school/sunday-school-01.jpg',
+        alt: 'Parish fellowship at CSI St. John the Baptist Church, Coonoor',
+      },
+    ],
   },
   {
     id: 'prayer-intercessions',
-    name: 'Prayer & Intercessions',
+    name: 'Prayer & Intercession Ministry',
+    published: true,
     shortDescription:
       'Upholding the parish, neighbourhood, and wider world through Sunday intercessions, cottage meetings, and prayer vigils.',
     introduction:
@@ -218,4 +248,19 @@ export const ministries: Ministry[] = [
     meetingSchedule: null,
     photos: [],
   },
+  {
+    id: 'mens-fellowship',
+    name: "Men's Fellowship",
+    /** Heading noted in latest_details.docx; keep unpublished until description, coordinator, and photos are provided */
+    published: false,
+    shortDescription: '',
+    introduction: '',
+    activities: [],
+    coordinator: null,
+    coordinatorRole: "Men's Fellowship Coordinator",
+    meetingSchedule: null,
+    photos: [],
+  },
 ];
+
+export const ministries: Ministry[] = allMinistries.filter((m) => m.published);

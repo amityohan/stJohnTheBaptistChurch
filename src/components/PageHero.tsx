@@ -7,7 +7,7 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, title, subtitle, tamilSubtitle }: PageHeroProps) {
   return (
-    <section className="heritage-hero-surface relative border-b border-gold/25 py-16 text-white sm:py-20 lg:py-24">
+    <section className="heritage-page-hero relative border-b border-gold/30 py-14 text-white sm:py-18 lg:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <p className="text-xs font-medium tracking-[0.22em] text-gold uppercase">{eyebrow}</p>
         <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">

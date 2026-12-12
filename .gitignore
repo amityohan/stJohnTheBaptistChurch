@@ -1,17 +1,22 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+/dist/
+next-env.d.ts
+
+# Environment files
+.env
+.env*.local
+
 # Logs
 logs
 *.log
 npm-debug.log*
 
-# Dependencies
-node_modules
-
-# Build output
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# Editor & OS files
 .vscode/*
 !.vscode/extensions.json
 .idea

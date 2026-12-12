@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
@@ -7,6 +9,11 @@ interface RevealProps {
   delay?: number;
 }
 
+/**
+ * Progressive scroll reveal that keeps initial SSR HTML 100% visible (no opacity: 0
+ * in server-rendered markup) so content remains fully readable without JavaScript
+ * and never delays LCP, while subtly animating vertical motion on scroll.
+ */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -16,10 +23,10 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

@@ -14,6 +14,11 @@ export interface ChurchAddress {
   formatted: string;
 }
 
+export interface OfficeHours {
+  morning: string;
+  afternoon: string;
+}
+
 export interface SocialLinks {
   googleMaps: {
     label: string;
@@ -30,6 +35,15 @@ export interface SocialLinks {
   };
 }
 
+export interface ChurchPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
 export interface ChurchInfo {
   name: string;
   shortName: string;
@@ -37,25 +51,29 @@ export interface ChurchInfo {
   denomination: string;
   diocese: string;
   locationShort: string;
-  /** Official church logo path once received from church administration */
-  logoPath: string | null;
-  /** Official year of establishment once confirmed by church administration */
-  establishedYear: string | null;
-  /** High-resolution exterior photograph of the church once received */
-  heroImagePath: string | null;
+  logoPath: string;
+  dioceseLogoPath: string;
+  /** Official confirmed year of establishment */
+  establishedYear: number;
+  heroImagePath: string;
   heroImageAlt: string;
   welcomeStatement: string;
   briefIntroduction: string;
   address: ChurchAddress;
   contact: {
-    /** Official church phone number once confirmed */
-    phone: string | null;
+    phone: string;
+    phoneInternational: string;
+    phoneHref: string;
     /** Official church email address once confirmed */
     email: string | null;
-    /** Official church office working hours once confirmed */
-    officeHours: string | null;
+    officeHours: OfficeHours;
   };
   social: SocialLinks;
+  photos: {
+    exterior: ChurchPhoto[];
+    interior: ChurchPhoto[];
+    historical: ChurchPhoto;
+  };
 }
 
 export const navigationLinks: NavItem[] = [
@@ -75,11 +93,13 @@ export const churchInfo: ChurchInfo = {
   tamilName: 'CSI புனித யோவான் ஸ்நானகர் ஆலயம்',
   denomination: 'Church of South India (CSI)',
   diocese: 'Coimbatore Diocese',
-  locationShort: 'Coonoor, Tamil Nadu',
-  logoPath: null,
-  establishedYear: null,
-  heroImagePath: null,
-  heroImageAlt: 'CSI St. John the Baptist Church, Mount Road, Coonoor',
+  locationShort: 'Coonoor, The Nilgiris, Tamil Nadu',
+  logoPath: '/images/branding/church-logo.jpeg',
+  dioceseLogoPath: '/images/branding/diocese-logo.jpeg',
+  establishedYear: 1893,
+  heroImagePath: '/images/church/exterior/church-exterior-hero.jpg',
+  heroImageAlt:
+    'CSI St. John the Baptist Church in Coonoor featuring its yellow heritage facade, red roof, bell tower, and the Nilgiri hills in the background',
   welcomeStatement:
     'A historic sanctuary of worship, fellowship, and Christian service in the hills of Coonoor—welcoming parishioners, neighbours, and visitors in the love of Christ.',
   briefIntroduction:
@@ -96,9 +116,14 @@ export const churchInfo: ChurchInfo = {
       'CSI St. John the Baptist Church, Mount Road, Kumaran Nagar, Coonoor, The Nilgiris District, Tamil Nadu – 643102, India.',
   },
   contact: {
-    phone: null,
+    phone: '0423-2961323',
+    phoneInternational: '+91 423 2961323',
+    phoneHref: 'tel:+914232961323',
     email: null,
-    officeHours: null,
+    officeHours: {
+      morning: '10:00 AM – 1:00 PM',
+      afternoon: '2:00 PM – 5:00 PM',
+    },
   },
   social: {
     googleMaps: {
@@ -115,4 +140,78 @@ export const churchInfo: ChurchInfo = {
       url: 'https://youtube.com/@c.s.ist.johnthebaptistchur446?si=rYX51ja2MAd9niQF',
     },
   },
+  photos: {
+    exterior: [
+      {
+        id: 'church-exterior-hero',
+        src: '/images/church/exterior/church-exterior-hero.jpg',
+        alt: 'CSI St. John the Baptist Church in Coonoor with its yellow facade, red roof, bell tower, and Nilgiri mountains in the background',
+        caption: 'CSI St. John the Baptist Church — Exterior View & Bell Tower',
+        width: 1280,
+        height: 654,
+      },
+      {
+        id: 'church-exterior-02',
+        src: '/images/church/exterior/church-exterior-02.jpg',
+        alt: 'Present-day exterior view of CSI St. John the Baptist Church, Mount Road, Coonoor',
+        caption: 'Present-day view of St. John the Baptist Church',
+        width: 1280,
+        height: 960,
+      },
+      {
+        id: 'church-exterior-03',
+        src: '/images/church/exterior/church-exterior-03.jpg',
+        alt: 'Sanctuary exterior and grounds of CSI St. John the Baptist Church in Coonoor, The Nilgiris',
+        caption: 'CSI St. John the Baptist Church — Sanctuary & Grounds',
+        width: 4096,
+        height: 3072,
+      },
+    ],
+    interior: [
+      {
+        id: 'church-interior-01',
+        src: '/images/church/interior/church-interior-01.jpg',
+        alt: 'Interior sanctuary and altar of CSI St. John the Baptist Church, Coonoor',
+        caption: 'Sanctuary Interior & Chancel',
+        width: 4160,
+        height: 3120,
+      },
+      {
+        id: 'church-interior-02',
+        src: '/images/church/interior/church-interior-02.jpg',
+        alt: 'Altar and stained glass view inside CSI St. John the Baptist Church, Coonoor',
+        caption: 'The Altar & Chancel',
+        width: 1280,
+        height: 960,
+      },
+      {
+        id: 'church-interior-03',
+        src: '/images/church/interior/church-interior-03.jpg',
+        alt: 'Nave and congregation seating inside CSI St. John the Baptist Church, Coonoor',
+        caption: 'Worship Nave & Sanctuary Architecture',
+        width: 4160,
+        height: 3120,
+      },
+      {
+        id: 'church-interior-04',
+        src: '/images/church/interior/church-interior-04.jpg',
+        alt: 'Sanctuary interior perspective at CSI St. John the Baptist Church, Coonoor',
+        caption: 'Inside St. John the Baptist Church',
+        width: 4160,
+        height: 3120,
+      },
+    ],
+    historical: {
+      id: 'historical-church',
+      src: '/images/history/historical-church.jpg',
+      alt: 'Historical photograph of St. John the Baptist Church, Coonoor showing its earlier white exterior and tiled roofing',
+      caption: 'Historical view of St. John the Baptist Church',
+      width: 1024,
+      height: 584,
+    },
+  },
 };
+
+export function getChurchAgeYears(referenceYear: number = new Date().getFullYear()): number {
+  return Math.max(0, referenceYear - churchInfo.establishedYear);
+}
