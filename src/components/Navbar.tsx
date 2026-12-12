@@ -138,7 +138,7 @@ export function Navbar() {
                 <span className="block font-serif text-base leading-tight font-semibold text-burgundy sm:text-xl lg:text-[1.4rem]">
                   {churchInfo.name}
                 </span>
-                <span className="font-tamil block text-[11px] leading-tight text-charcoal/85 sm:text-xs">
+                <span className="font-tamil block text-[11px] font-medium leading-tight text-[#6B21A8] sm:text-xs">
                   {churchInfo.tamilName}
                 </span>
                 <span className="block text-[10px] font-medium tracking-[0.1em] text-muted sm:text-[11px]">
@@ -251,7 +251,9 @@ export function Navbar() {
                   <p className="font-serif text-base font-semibold leading-tight text-burgundy">
                     {churchInfo.shortName}
                   </p>
-                  <p className="font-tamil text-[11px] text-muted">{churchInfo.tamilName}</p>
+                  <p className="font-tamil text-[11px] font-medium text-[#6B21A8]">
+                    {churchInfo.tamilName}
+                  </p>
                 </div>
               </div>
               <button

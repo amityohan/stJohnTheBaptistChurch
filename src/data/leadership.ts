@@ -54,24 +54,17 @@ export const diocesanLeaders: DiocesanLeader[] = [
     imagePath: '/images/leadership/bishop.webp',
     imageAlt: 'Prince Calvin, Bishop of the CSI Coimbatore Diocese',
   },
-  {
-    id: 'diocesan-chairman',
-    name: 'Rev. John Moses Samuel',
-    role: 'Diocesan Chairman',
-    imagePath: '/images/leadership/diocesan-chairman.jpeg',
-    imageAlt: 'Rev. John Moses Samuel, Diocesan Chairman, CSI Coimbatore Diocese',
-  },
 ];
 
 export const presbyter: LeaderProfile = {
   id: 'presbyter-in-charge',
   name: 'Rev. John Moses Samuel',
-  designation: 'Presbyter of CSI St. John the Baptist Church, Coonoor',
+  designation: 'Chairperson of CSI St. John the Baptist Church, Coonoor',
   profile:
-    "Rev. John Moses Samuel serves as Presbyter of CSI St. John the Baptist Church, Coonoor, and as Diocesan Chairman of the CSI Coimbatore Diocese. A theologian with doctoral studies in Missiology from United Theological College, Bangalore, and a former Bishop's Chaplain, he leads the parish's worship, pastoral care, and community ministries.",
+    "Rev. John Moses Samuel serves as Chairperson of CSI St. John the Baptist Church, Coonoor, and as Diocesan Chairman of the CSI Coimbatore Diocese. A former Bishop's Chaplain, he leads the parish's worship, pastoral care, and community ministries.",
   imagePath: '/images/leadership/presbyter/rev-john-moses-samuel.jpg',
   imageAlt:
-    'Rev. John Moses Samuel, Presbyter of CSI St. John the Baptist Church, Coonoor',
+    'Rev. John Moses Samuel, Chairperson of CSI St. John the Baptist Church, Coonoor',
 };
 
 export const presbyterWelcomeMessage: PresbyterWelcome = {

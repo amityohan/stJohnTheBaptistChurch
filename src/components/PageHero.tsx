@@ -14,7 +14,9 @@ export function PageHero({ eyebrow, title, subtitle, tamilSubtitle }: PageHeroPr
           {title}
         </h1>
         {tamilSubtitle && (
-          <p className="font-tamil mt-2 text-base text-gold/90 sm:text-lg">{tamilSubtitle}</p>
+          <p className="font-tamil mt-2 text-base font-medium text-[#D8B4FE] sm:text-lg">
+            {tamilSubtitle}
+          </p>
         )}
         <div className="mt-5 h-px w-16 bg-gold/70" aria-hidden="true" />
         {subtitle && (

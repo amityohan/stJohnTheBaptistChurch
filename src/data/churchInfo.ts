@@ -90,7 +90,7 @@ export const navigationLinks: NavItem[] = [
 export const churchInfo: ChurchInfo = {
   name: 'CSI St. John the Baptist Church',
   shortName: "St. John's Church, Coonoor",
-  tamilName: 'CSI புனித யோவான் ஸ்நானகர் ஆலயம்',
+  tamilName: 'C.S.I தூய யோவான் ஸ்நானன் ஆலயம், குன்னூர்',
   denomination: 'Church of South India (CSI)',
   diocese: 'Coimbatore Diocese',
   locationShort: 'Coonoor, The Nilgiris, Tamil Nadu',

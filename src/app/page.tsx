@@ -60,7 +60,7 @@ export default function HomePage() {
               {churchInfo.name}
             </h1>
 
-            <p className="font-tamil mt-3 text-lg font-medium text-ivory sm:text-2xl">
+            <p className="font-tamil mt-3 text-lg font-semibold text-[#D8B4FE] sm:text-2xl">
               {churchInfo.tamilName}
             </p>
 
@@ -158,9 +158,7 @@ export default function HomePage() {
               </div>
               <div className="mt-4 text-center lg:text-left">
                 <p className="font-serif text-2xl font-medium text-burgundy">{presbyter.name}</p>
-                <p className="mt-0.5 text-sm text-muted">
-                  Presbyter · Diocesan Chairman
-                </p>
+                <p className="mt-0.5 text-sm text-muted">Chairperson</p>
               </div>
             </Reveal>
 
@@ -172,7 +170,7 @@ export default function HomePage() {
                 id="presbyter-welcome-heading"
                 className="mt-2 font-serif text-3xl font-medium text-burgundy sm:text-4xl"
               >
-                A Message from Our Presbyter
+                A Message from Our Chairperson
               </h2>
               <div className="mt-4 h-px w-16 bg-gold" aria-hidden="true" />
 
@@ -203,7 +201,7 @@ export default function HomePage() {
                   href="/leadership"
                   className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold tracking-wider text-burgundy uppercase underline-offset-4 hover:text-burgundy-light hover:underline"
                 >
-                  Meet Our Diocesan &amp; Parish Leadership
+                  Meet our Parish Leadership
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>

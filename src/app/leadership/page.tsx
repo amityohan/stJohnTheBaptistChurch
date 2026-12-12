@@ -48,38 +48,35 @@ export default function LeadershipPage() {
         className="border-b border-border bg-beige-light py-16 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.22em] text-gold-dark uppercase">
-                {churchInfo.denomination} · {churchInfo.diocese}
-              </p>
-              <h2
-                id="diocesan-leadership-heading"
-                className="mt-2 font-serif text-3xl font-medium text-burgundy sm:text-4xl"
-              >
-                Diocesan Leadership
-              </h2>
-            </div>
-
-            {/* Official CSI Coimbatore Diocese Logo */}
-            <div className="inline-flex items-center gap-3.5 border border-border bg-white px-4 py-2.5 self-start sm:self-auto">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-0.5">
-                <Image
-                  src={churchInfo.dioceseLogoPath}
-                  alt="CSI Coimbatore Diocese official logo"
-                  width={48}
-                  height={48}
-                  className="h-full w-full object-contain"
-                />
-              </span>
-              <div className="text-xs leading-snug">
-                <p className="font-semibold text-burgundy">{churchInfo.diocese}</p>
-                <p className="text-muted">{churchInfo.denomination}</p>
-              </div>
-            </div>
+          <Reveal className="flex flex-col items-center text-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-white p-1.5">
+              <Image
+                src={churchInfo.dioceseLogoPath}
+                alt="CSI Coimbatore Diocese official logo"
+                width={56}
+                height={56}
+                className="h-full w-full object-contain"
+              />
+            </span>
+            <p className="mt-4 text-xs font-semibold tracking-[0.22em] text-gold-dark uppercase">
+              {churchInfo.denomination} · {churchInfo.diocese}
+            </p>
+            <h2
+              id="diocesan-leadership-heading"
+              className="mt-1.5 font-serif text-3xl font-medium text-burgundy sm:text-4xl"
+            >
+              Diocesan Leadership
+            </h2>
+            <div className="mt-4 h-px w-14 bg-gold" aria-hidden="true" />
           </Reveal>
 
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:mx-auto lg:max-w-4xl">
+          <div
+            className={`mt-10 grid gap-8 ${
+              diocesanLeaders.length === 1
+                ? 'mx-auto max-w-sm'
+                : 'sm:grid-cols-2 lg:mx-auto lg:max-w-4xl'
+            }`}
+          >
             {diocesanLeaders.map((leader, idx) => (
               <Reveal key={leader.id} delay={idx * 0.06}>
                 <figure className="overflow-hidden border border-border bg-white">
@@ -114,7 +111,7 @@ export default function LeadershipPage() {
         </div>
       </section>
 
-      {/* B. Church Presbyter */}
+      {/* B. Church Chairperson */}
       <section
         aria-labelledby="presbyter-heading"
         className="border-b border-border bg-white py-16 sm:py-20"
@@ -128,7 +125,7 @@ export default function LeadershipPage() {
               id="presbyter-heading"
               className="mt-2 font-serif text-3xl font-medium text-burgundy sm:text-4xl"
             >
-              Church Presbyter
+              Church Chairperson
             </h2>
           </Reveal>
 
@@ -233,9 +230,13 @@ export default function LeadershipPage() {
             </p>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-10 flex flex-wrap justify-center gap-5">
             {sortedCommittee.map((member, idx) => (
-              <Reveal key={member.id} delay={idx * 0.03}>
+              <Reveal
+                key={member.id}
+                delay={idx * 0.03}
+                className="w-[calc(50%-0.625rem)] sm:w-[calc(33.333%-0.835rem)] lg:w-[calc(25%-0.9375rem)]"
+              >
                 <figure className="flex h-full flex-col overflow-hidden border border-border bg-white">
                   <div className="relative aspect-[3/4] overflow-hidden bg-beige">
                     <Image

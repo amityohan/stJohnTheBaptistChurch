@@ -45,7 +45,9 @@ export default function ContactPage() {
               >
                 {churchInfo.name}
               </h2>
-              <p className="font-tamil mt-1 text-sm text-muted">{churchInfo.tamilName}</p>
+              <p className="font-tamil mt-1 text-sm font-medium text-[#6B21A8]">
+                {churchInfo.tamilName}
+              </p>
               <div className="mt-4 h-px w-14 bg-gold" aria-hidden="true" />
 
               <address className="mt-6 flex items-start gap-3 text-base leading-relaxed text-charcoal not-italic">

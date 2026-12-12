@@ -97,7 +97,9 @@ export default function AboutPage() {
                 <dd className="mt-1 font-serif text-xl font-medium text-burgundy">
                   {churchInfo.name}
                 </dd>
-                <dd className="font-tamil mt-0.5 text-sm text-muted">{churchInfo.tamilName}</dd>
+                <dd className="font-tamil mt-0.5 text-sm font-medium text-[#6B21A8]">
+                  {churchInfo.tamilName}
+                </dd>
               </div>
               <div className="px-6 py-4">
                 <dt className="text-xs font-semibold tracking-[0.16em] text-muted uppercase">

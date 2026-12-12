@@ -29,7 +29,9 @@ export function Footer() {
                 <h2 className="mt-1 font-serif text-2xl font-medium text-white sm:text-[1.7rem] sm:leading-tight">
                   {churchInfo.name}
                 </h2>
-                <p className="font-tamil mt-1 text-sm text-gold/90">{churchInfo.tamilName}</p>
+                <p className="font-tamil mt-1 text-sm font-medium text-[#D8B4FE]">
+                  {churchInfo.tamilName}
+                </p>
               </div>
             </div>
 
